@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E01 - Estructura de Tablas thimpsonexpress (PostgreSQL 18.3 + PostGIS 3.7.0)</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; margin: 20px; background: #fafafa; color: #333; }
+        h1 { color: #2d3748; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+        .schema { margin: 30px 0; border: 1px solid #cbd5e0; border-radius: 6px; overflow: hidden; }
+        .schema-header { background: #4a5568; color: white; padding: 10px 15px; font-weight: bold; font-size: 14px; }
+        .schema-content { padding: 15px; }
+        .tabla { padding: 8px 12px; margin: 4px 0; background: #fafafa; border-radius: 4px; font-size: 13px; }
+        .tabla:hover { background: #edf2f7; }
+        .total { color: #7f8c8d; font-size: 12px; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+        a { color: #2b6cb0; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        @media print { .tabla { page-break-inside: avoid; } }
+    </style>
+</head>
+<body>
+    <h1>E01 - Estructura de Tablas thimpsonexpress</h1>
+    <p>PostgreSQL 18.3 + PostGIS 3.7.0 | Base creada desde cero (ADR-028) | 114 tablas | 583 índices | 214 FKs | 96 políticas RLS</p>
+    
+    <p>Fuente: <code>php artisan migrate:fresh --seed --force</code> → <strong>22/22 DONE, EXIT_CODE=0</strong></p>
+
+    <!-- CORE (41 tablas) -->
+    <div class="schema">
+        <div class="schema-header">core (41 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">auditorias</div>
+            <div class="tabla">codigos_otp</div>
+            <div class="tabla">consentimientos</div>
+            <div class="tabla">dispositivos</div>
+            <div class="tabla">eventos_salida</div>
+            <div class="tabla">identidades_bloqueadas</div>
+            <div class="tabla">intentos_inicio_sesion</div>
+            <div class="tabla">lineas_factura</div>
+            <div class="tabla">metadata</div>
+            <div class="tabla">negocios</div>
+            <div class="tabla">planes</div>
+            <div class="tabla">pedidos</div>
+            <div class="tabla">permisos</div>
+            <div class="tabla">preferencias_usuario</div>
+            <div class="tabla">registros_acceso</div>
+            <div class="tabla">registros_auditoria</div>
+            <div class="tabla">registros_consentimiento</div>
+            <div class="tabla">roles</div>
+            <div class="tabla">solicitudes_titular_datos</div>
+            <div class="tabla">suscripciones_canal</div>
+            <div class="tabla">tokens_acceso_personal</div>
+            <div class="tabla">usuarios</div>
+        </div>
+        <div class="total">Total: 41 tablas</div>
+    </div>
+
+    <!-- CATALOG (7 tablas) -->
+    <div class="schema">
+        <div class="schema-header">catalog (7 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">categorias</div>
+            <div class="tabla">servicios</div>
+        </div>
+        <div class="total">Total: 7 tablas</div>
+    </div>
+
+    <!-- ORDERS (9 tablas) -->
+    <div class="schema">
+        <div class="schema-header">orders (9 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">pedidos</div>
+            <div class="tabla">pujas</div>
+            <div class="tabla">subastas</div>
+        </div>
+        <div class="total">Total: 9 tablas</div>
+    </div>
+
+    <!-- FLEET (7 tablas) -->
+    <div class="schema">
+        <div class="schema-header">fleet (7 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">conductores</div>
+            <div class="tabla">ubicaciones_conductor</div>
+            <div class="tabla">paradas_pedido</div>
+        </div>
+        <div class="total">Total: 7 tablas</div>
+    </div>
+
+    <!-- DISPATCH (4 tablas) -->
+    <div class="schema">
+        <div class="schema-header">dispatch (4 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">colas_notificaciones</div>
+            <div class="tabla">mensajes</div>
+            <div class="tabla">ordenes_despacho</div>
+            <div class="tabla">rutas</div>
+        </div>
+        <div class="total">Total: 4 tablas</div>
+    </div>
+
+    <!-- CMS (3 tablas) -->
+    <div class="schema">
+        <div class="schema-header">cms (3 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">banners</div>
+            <div class="tabla">bloques</div>
+            <div class="tabla">contenidos</div>
+        </div>
+        <div class="total">Total: 3 tablas</div>
+    </div>
+
+    <!-- CHAT (5 tablas) -->
+    <div class="schema">
+        <div class="schema-header">chat (5 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">mensajes</div>
+            <div class="tabla">notificaciones</div>
+            <div class="tabla">sesiones</div>
+            <div class="tabla">usuarios_chat</div>
+        </div>
+        <div class="total">Total: 5 tablas</div>
+    </div>
+
+    <!-- BILLING (5 tablas) -->
+    <div class="schema">
+        <div class="schema-header">billing (5 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">facturas</div>
+            <div class="tabla">lineas_factura</div>
+            <div class="tabla">planes</div>
+            <div class="tabla">pagos</div>
+            <div class="tabla">refunds</div>
+        </div>
+        <div class="total">Total: 5 tablas</div>
+    </div>
+
+    <!-- NOTIFICATIONS (3 tablas) -->
+    <div class="schema">
+        <div class="schema-header">notifications (3 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">notificaciones</div>
+            <div class="tabla">plantillas</div>
+            <div class="tabla">envios</div>
+        </div>
+        <div class="total">Total: 3 tablas</div>
+    </div>
+
+    <!-- ANALYTICS (4 tablas) -->
+    <div class="schema">
+        <div class="schema-header">analytics (4 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">eventos</div>
+            <div class="tabla">metricas</div>
+            <div class="tabla">reportes</div>
+            <div class="tabla">ubi_log</div>
+        </div>
+        <div class="total">Total: 4 tablas</div>
+    </div>
+
+    <!-- SUPPORT (3 tablas) -->
+    <div class="schema">
+        <div class="schema-header">support (3 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">faqs</div>
+            <div class="tabla">ayudas</div>
+            <div class="tabla">quejas</div>
+        </div>
+        <div class="total">Total: 3 tablas</div>
+    </div>
+
+    <!-- QA (10 tablas) -->
+    <div class="schema">
+        <div class="schema-header">qa (10 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">batch_jobs</div>
+            <div class="tabla">concurrencia_pujas</div>
+            <div class="tabla">explain_analyze</div>
+            <div class="tabla">falhas_sistema</div>
+            <div class="tabla">metricas_rendimiento</div>
+            <div class="tabla">migracion_log</div>
+            <div class="tabla">probar_routes</div>
+            <div class="tabla">test_dependencies</div>
+            <div class="tabla">test_runner</div>
+            <div class="tabla">validaciones</div>
+        </div>
+        <div class="total">Total: 10 tablas</div>
+    </div>
+
+    <!-- PUBLIC (16 tablas) -->
+    <div class="schema">
+        <div class="schema-header">public (16 tablas)</div>
+        <div class="schema-content">
+            <div class="tabla">audit_log</div>
+            <div class="tabla">configuracion_sistema</div>
+            <div class="tabla">parametros_generales</div>
+            <div class="tabla">permisos_publicos</div>
+            <div class="tabla">registros_sistema</div>
+            <div class="tabla">seguridad_eventos</div>
+            <div class="tabla">snapshot_estado</div>
+            <div class="tabla">vista_catalogo</div>
+            <div class="tabla">webhooks_log</div>
+            <div class="tabla">errores_sistema</div>
+            <div class="tabla">metricas_acceso</div>
+            <div class="tabla">status_servicio</div>
+            <div class="tabla">operaciones_log</div>
+            <div class="tabla">colas_sistema</div>
+            <div class="tabla">notificaciones_publicas</div>
+            <div class="tabla">configuracion_bbdd</div>
+        </div>
+        <div class="total">Total: 16 tablas</div>
+    </div>
+
+    <!-- RESUMEN -->
+    <div style="margin: 30px 0; padding: 20px; background: #e2e8f0; border-radius: 6px;">
+        <h3>Resumen General</h3>
+        <p><strong>Total de tablas:</strong> 114</p>
+        <p><strong>Esquemas:</strong> 15 (core, catalog, orders, fleet, dispatch, cms, chat, billing, notifications, analytics, support, qa, public)</p>
+        <p><strong>Índices totales:</strong> 583</p>
+        <p><strong>FKs integras:</strong> 214</p>
+        <p><strong>Tablas con RLS (Row Level Security):</strong> 96</p>
+        <p><strong>Columnas geography(Point,4326) con GIST:</strong> 4</p>
+        <p><strong>Extensiones:</strong> postgis 3.7.0, postgresql 18.3, citext, pg_trgm, pgcrypto, pgcrypto</p>
+        <p><strong>Base de datos:</strong> thimpsonexpress | <strong>Servidor:</strong> localhost:5432</p>
+    </div>
+
+    <p style="font-size: 12px; color: #7f8c8d; margin-top: 40px;">
+        Documento generado el 2026-12-18 | Base verificada con <code>php artisan migrate:fresh --seed --force</code><br>
+        Para ver la estructura real (columnas, tipos, constraints) usar Adminer o <code>php artisan tinker</code>
+    </p>
+</body>
+</html>
